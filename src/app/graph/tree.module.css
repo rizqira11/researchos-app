@@ -1,0 +1,21 @@
+.filters,.tools {display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:8px;padding:14px}
+.filters :is(input,select),.tools button {font-size:16px;min-width:0;min-height:44px;border:1px solid var(--border);border-radius:12px;padding-left:10px;background-color:var(--surface);text-overflow:ellipsis}
+.tools {display:flex;align-items:center;padding:0 14px 12px;gap:5px;flex-wrap:wrap}
+.tools button {min-width:44px;font-weight:600;color:var(--accent-text);font-size:14px;padding:0 7px}
+.tools button:first-child {margin-right:auto}
+.tools button:nth-child(even){font-size:22px}
+.tools button:disabled {opacity:.45}
+.viewport {touch-action:pan-x pan-y;container-type:inline-size;overflow:auto;max-height:62dvh;background:radial-gradient(var(--border-subtle) 1px,transparent 1px) 0 0/18px 18px,var(--well);border-top:1px solid var(--border-subtle)}
+.tree {min-width:270px;margin:auto;padding:16px;overflow-wrap:anywhere}
+.root {background:var(--accent);color:var(--accent-fg);border-radius:18px;padding:16px}
+.root :is(a,h2){color:inherit}
+.list li {position:relative;padding:16px 0 0 28px}
+.list li::before,.list li::after {content:"";position:absolute;left:10px;width:18px;border-left:2px solid var(--border);top:0}
+.list li::before {height:calc(50% + 8px);border-bottom:2px solid var(--border);border-bottom-left-radius:10px}
+.list li:not(:last-child)::after {bottom:0}
+.list button {position:relative;text-align:left;width:100%;background:var(--solid);border:1px solid var(--border-subtle);color:var(--fg);padding:12px 32px 12px 14px;font-size:15px;line-height:1.45;border-radius:14px}
+.list button::after {content:"›";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--fg-muted);font-size:24px}
+.list button:hover,.tools button:enabled:hover {border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--solid))}
+@media(min-width:800px){.filters{grid-template-columns:160px 1fr 2fr}.filters select:last-child{grid-column:auto}.tree{padding:24px}.list li{padding-left:50px}.list li::before,.list li::after{left:24px;width:26px}}
+.list button > span {color:var(--kind)}
+:global(.dark) .list button > span {color:color-mix(in srgb,var(--kind) 45%,white)}
