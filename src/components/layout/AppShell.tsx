@@ -393,6 +393,11 @@ function WorkspaceShell({ children }: { children: React.ReactNode }) {
             {(!collapsed || isMobileDrawer) && <span>Sign out</span>}
           </button>
         )}
+        {(!collapsed || isMobileDrawer) && (
+          <p className="mt-2.5 text-center text-[11px] text-[var(--fg-subtle)]">
+            © 2026 Rizqi Ramadhan
+          </p>
+        )}
       </div>
     </div>
   );

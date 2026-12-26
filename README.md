@@ -1,8 +1,13 @@
 # ResearchOS
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-researchos--demo.vercel.app-0f766e?style=for-the-badge)](https://researchos-demo.vercel.app)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Frizqira11%2Fresearchos-app&env=AUTH_SECRET,OWNER_PASSWORD_HASH&envDescription=Buat%20AUTH_SECRET%20dan%20OWNER_PASSWORD_HASH%20dengan%20node%20scripts%2Fowner-password.mjs&project-name=researchos&repository-name=researchos)
+
 Ruang kerja riset pribadi (self-host) untuk dosen dan peneliti: kelola proyek riset, naskah, pelacak submission, pencocok jurnal (Scopus/OpenAlex/DOAJ/SINTA), radar tren riset, peta pengetahuan, dan Lab Riset AI dalam satu aplikasi web. Mendukung Bahasa Indonesia dan Inggris, mode terang dan gelap.
 
 > **Personal self-hosted research workspace** for lecturers and researchers: manage research projects, manuscripts, submission tracking, journal matching, trend radar, knowledge graph, and an AI Research Lab in one local-first web app (Indonesian & English, light & dark themes).
+>
+> **Coba langsung tanpa instalasi:** [researchos-demo.vercel.app](https://researchos-demo.vercel.app) (mode demo publik berisi data contoh fiktif, tanpa biaya API).
 
 ![Ringkasan ResearchOS](docs/screenshots/overview.png)
 
@@ -112,4 +117,5 @@ Semua kunci di bawah **tidak wajib**; aplikasi tetap jalan penuh secara lokal ta
 
 ## Lisensi / License
 
-Dirilis di bawah lisensi [MIT](LICENSE).
+Dirilis di bawah lisensi [MIT](LICENSE).  
+Copyright © 2026 Rizqi Ramadhan.
