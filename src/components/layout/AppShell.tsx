@@ -381,16 +381,18 @@ function WorkspaceShell({ children }: { children: React.ReactNode }) {
             <span>{theme === "dark" ? "Light mode" : "Dark mode"}</span>
           )}
         </button>
-        <button
-          type="button"
-          onClick={signOut}
-          aria-label="Sign out"
-          title="Sign out"
-          className="mt-2 flex w-full min-h-[44px] sm:min-h-[38px] items-center justify-center gap-2 rounded-md px-3 text-xs font-medium text-[var(--fg-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--fg)]"
-        >
-          <SignOutIcon />
-          {(!collapsed || isMobileDrawer) && <span>Sign out</span>}
-        </button>
+        {process.env.NEXT_PUBLIC_DEMO_MODE !== "true" && (
+          <button
+            type="button"
+            onClick={signOut}
+            aria-label="Sign out"
+            title="Sign out"
+            className="mt-2 flex w-full min-h-[44px] sm:min-h-[38px] items-center justify-center gap-2 rounded-md px-3 text-xs font-medium text-[var(--fg-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--fg)]"
+          >
+            <SignOutIcon />
+            {(!collapsed || isMobileDrawer) && <span>Sign out</span>}
+          </button>
+        )}
       </div>
     </div>
   );
@@ -446,14 +448,26 @@ function WorkspaceShell({ children }: { children: React.ReactNode }) {
               <Refraction />
             </Link>
 
-            {settingsData?.demoActive && (
-              <Link
-                href="/settings"
+            {process.env.NEXT_PUBLIC_DEMO_MODE === "true" ? (
+              <a
+                href="https://github.com/rizqira11/researchos-app"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="glass hidden sm:inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium text-[var(--fg-muted)] hover:text-[var(--fg)]"
               >
-                <span>Sample workspace active</span>
-                <span className="underline text-[var(--accent-text)]">Manage</span>
-              </Link>
+                <span>Public Demo</span>
+                <span className="underline text-[var(--accent-text)]">Self-host on GitHub</span>
+              </a>
+            ) : (
+              settingsData?.demoActive && (
+                <Link
+                  href="/settings"
+                  className="glass hidden sm:inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium text-[var(--fg-muted)] hover:text-[var(--fg)]"
+                >
+                  <span>Sample workspace active</span>
+                  <span className="underline text-[var(--accent-text)]">Manage</span>
+                </Link>
+              )
             )}
           </div>
 

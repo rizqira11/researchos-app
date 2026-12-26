@@ -1,9 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SESSION_COOKIE, isValidSessionToken } from "@/lib/auth/session";
+import {
+  SESSION_COOKIE,
+  isPublicDemoMode,
+  isValidSessionToken,
+} from "@/lib/auth/session";
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  const signedIn = isValidSessionToken(request.cookies.get(SESSION_COOKIE)?.value);
+  const signedIn =
+    isPublicDemoMode() ||
+    isValidSessionToken(request.cookies.get(SESSION_COOKIE)?.value);
 
   if (pathname === "/login") {
     return signedIn

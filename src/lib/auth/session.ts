@@ -25,6 +25,14 @@ export function isAuthConfigured(): boolean {
   return readConfig() !== null;
 }
 
+/**
+ * Public demo mode is strictly opt-in and only activates when no owner login
+ * credentials are configured, so self-hosted installs stay locked by default.
+ */
+export function isPublicDemoMode(): boolean {
+  return process.env.RESEARCHOS_DEMO_MODE === "true" && !isAuthConfigured();
+}
+
 function scrypt(password: string, salt: Buffer): Promise<Buffer> {
   return new Promise((resolve, reject) => {
     crypto.scrypt(

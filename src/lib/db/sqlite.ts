@@ -545,9 +545,16 @@ export function getDb(): DatabaseSync {
     db.prepare(
       "INSERT OR REPLACE INTO workspace_settings (key, value, updated_at) VALUES (?, ?, ?)"
     ).run("matching_weights", JSON.stringify(DEFAULT_MATCHING_WEIGHTS), now);
-    db.prepare(
-      "INSERT OR REPLACE INTO workspace_settings (key, value, updated_at) VALUES (?, ?, ?)"
-    ).run("demo_active", "false", now);
+    if (process.env.RESEARCHOS_DEMO_MODE === "true") {
+      seedDemoWorkspace(db);
+      db.prepare(
+        "INSERT OR REPLACE INTO workspace_settings (key, value, updated_at) VALUES (?, ?, ?)"
+      ).run("demo_active", "true", now);
+    } else {
+      db.prepare(
+        "INSERT OR REPLACE INTO workspace_settings (key, value, updated_at) VALUES (?, ?, ?)"
+      ).run("demo_active", "false", now);
+    }
   }
 
   dbInstance = db;
